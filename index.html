@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#286f8f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Сербский">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Сербский с нуля - интерактивный учебник</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">SR</div>
+        <div>
+          <h1>Сербский с нуля</h1>
+          <p>интерактивный учебник</p>
+        </div>
+      </div>
+
+      <div class="progress-box">
+        <div class="progress-head">
+          <span>Прогресс</span>
+          <strong id="progressText">0%</strong>
+        </div>
+        <div class="progress-track"><div id="progressBar"></div></div>
+      </div>
+
+      <nav id="lessonNav" class="lesson-nav" aria-label="Уроки"></nav>
+    </aside>
+
+    <main>
+      <section class="topbar">
+        <div>
+          <span id="sourceTag" class="source-tag">по учебнику О. А. Просвириной</span>
+          <h2 id="lessonTitle"></h2>
+          <p id="lessonSubtitle"></p>
+        </div>
+        <div class="top-actions">
+          <button id="installBtn" class="ghost-btn install-hidden" type="button">Установить</button>
+          <button id="completeBtn" class="primary-btn" type="button">Отметить урок</button>
+          <button id="resetBtn" class="ghost-btn" type="button" title="Сбросить прогресс">Сброс</button>
+        </div>
+      </section>
+
+      <section id="installHint" class="install-hint">
+        <strong>Можно установить на телефон.</strong>
+        <span>Android: меню Chrome -> "Установить приложение" или "Добавить на главный экран". iPhone: Safari -> "Поделиться" -> "На экран Домой".</span>
+        <button id="closeHint" type="button" aria-label="Закрыть подсказку">×</button>
+      </section>
+
+      <section class="tabs" aria-label="Разделы урока">
+        <button class="tab active" data-tab="learn" type="button">Учебник</button>
+        <button class="tab" data-tab="dictionary" type="button">Словарь</button>
+        <button class="tab" data-tab="practice" type="button">Задания</button>
+        <button class="tab" data-tab="review" type="button">Повторение</button>
+      </section>
+
+      <section id="learn" class="panel active">
+        <div class="study-grid">
+          <article class="lesson-card">
+            <h3>Что важно понять</h3>
+            <div id="keyIdeas" class="idea-list"></div>
+          </article>
+          <article class="lesson-card accent">
+            <h3>Как учить этот урок</h3>
+            <ol id="studyPlan"></ol>
+          </article>
+        </div>
+        <article class="lesson-card">
+          <h3>Мини-конспект</h3>
+          <div id="explanation" class="explanation"></div>
+        </article>
+        <article class="lesson-card">
+          <h3>Примеры</h3>
+          <div id="examples" class="examples"></div>
+        </article>
+        <div class="study-grid">
+          <article class="lesson-card">
+            <h3>Грамматика подробно</h3>
+            <div id="grammarDetails" class="detail-list"></div>
+          </article>
+          <article class="lesson-card">
+            <h3>Речевые модели</h3>
+            <div id="speechModels" class="model-list"></div>
+          </article>
+        </div>
+        <article class="lesson-card">
+          <h3>Чтение, письмо и произношение</h3>
+          <div id="readingBlock" class="detail-list"></div>
+        </article>
+        <article class="lesson-card accent">
+          <h3>Самостоятельная работа</h3>
+          <div id="homeworkBlock" class="homework-list"></div>
+        </article>
+      </section>
+
+      <section id="dictionary" class="panel">
+        <div class="dictionary-tools">
+          <input id="wordSearch" type="search" placeholder="Найти слово, перевод или пометку">
+          <button id="shuffleCards" class="ghost-btn" type="button">Перемешать</button>
+        </div>
+        <div id="flashcard" class="flashcard" tabindex="0" role="button" aria-label="Карточка слова"></div>
+        <div id="wordList" class="word-list"></div>
+      </section>
+
+      <section id="practice" class="panel">
+        <div class="practice-head">
+          <div>
+            <h3>Практика урока</h3>
+            <p>Проверяй себя сразу. Ошибки здесь полезные: они показывают, что повторить.</p>
+          </div>
+          <strong id="scoreBadge">0 / 0</strong>
+        </div>
+        <div id="tasks" class="tasks"></div>
+        <button id="checkTasks" class="primary-btn" type="button">Проверить</button>
+      </section>
+
+      <section id="review" class="panel">
+        <div class="study-grid">
+          <article class="lesson-card">
+            <h3>Быстрое повторение</h3>
+            <div id="reviewPrompts" class="idea-list"></div>
+          </article>
+          <article class="lesson-card">
+            <h3>Мои заметки</h3>
+            <textarea id="notes" placeholder="Запиши свои ассоциации, трудные слова, вопросы к уроку"></textarea>
+          </article>
+        </div>
+        <article class="lesson-card">
+          <h3>Личный словарь из урока</h3>
+          <div id="hardWords" class="word-list compact"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
